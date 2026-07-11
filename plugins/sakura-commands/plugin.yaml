@@ -1,0 +1,5 @@
+name: sakura-commands
+version: 1.0.0
+description: Shared slash commands for all platforms (/system, /ping)
+author: Sakura
+kind: standalone

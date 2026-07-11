@@ -1,0 +1,20 @@
+name: sakura
+version: 1.0.0
+description: "咲良 (Sakura) — a personal secretary agent with BEAM emotion system, MCP knowledge graph memory, and bilingual (Traditional Chinese / English / Japanese) support."
+hermes_requires: ">=0.12.0"
+author: "dorayaki"
+license: "MIT"
+
+env_requires:
+  - name: LONGCAT_API_KEY
+    description: "LongCat (Meituan) API key for delegation model"
+    required: true
+  - name: TAVILY_API_KEY
+    description: "Tavily API key for web search"
+    required: true
+  - name: TELEGRAM_BOT_TOKEN
+    description: "Telegram bot token (optional, for Telegram platform)"
+    required: false
+  - name: DISCORD_BOT_TOKEN
+    description: "Discord bot token (optional, for Discord platform)"
+    required: false

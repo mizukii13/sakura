@@ -1,0 +1,5 @@
+name: sakura-memory
+kind: standalone
+version: 1.0.0
+description: Sakura's MCP Graph memory system — knowledge graph with entities, relations, observations, Sakura facts, and relationship tracking.
+author: Sakura

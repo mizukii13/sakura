@@ -1,0 +1,17 @@
+{
+  "default_reset_policy": {
+    "mode": "both",
+    "idle_minutes": 1440,
+    "at_hour": 3
+  },
+  "reset_by_type": {
+    "group": {
+      "mode": "none"
+    }
+  },
+  "reset_by_platform": {
+    "discord": {
+      "mode": "none"
+    }
+  }
+}

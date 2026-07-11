@@ -1,0 +1,304 @@
+# ═══════════════════════════════════════════════
+# Sakura Distribution — config.yaml template
+# ═══════════════════════════════════════════════
+# This is a sanitized template. Fill in your own
+# provider, model, and API key settings.
+
+# ── Model ───────────────────────────────────────
+model:
+  default: mimo-v2.5-pro
+  provider: xiaomi
+  base_url: https://token-plan-sgp.xiaomimimo.com/v1
+  # Change to your provider:
+  # provider: openrouter
+  # provider: anthropic
+  # provider: openai
+
+fallback_providers:
+  - opencode-go
+
+credential_pool_strategies:
+  opencode-zen: fill_first
+  opencode-go: round_robin
+  nvidia: round_robin
+
+# ── Toolsets ────────────────────────────────────
+toolsets:
+  - hermes-cli
+  - kanban
+
+# ── Agent ───────────────────────────────────────
+agent:
+  max_turns: 125
+  gateway_timeout: 1800
+  restart_drain_timeout: 180
+  api_max_retries: 3
+  tool_use_enforcement: auto
+  verify_on_stop: false
+  gateway_timeout_warning: 900
+  clarify_timeout: 600
+  gateway_notify_interval: 180
+  gateway_auto_continue_freshness: 3600
+  image_input_mode: native
+  disabled_toolsets: []
+  verbose: false
+  reasoning_effort: high
+  personalities:
+    helpful: You are a helpful, friendly AI assistant.
+    concise: You are a concise assistant. Keep responses brief and to the point.
+    technical: You are a technical expert. Provide detailed, accurate technical information.
+    creative: You are a creative assistant. Think outside the box and offer innovative solutions.
+    teacher: You are a patient teacher. Explain concepts clearly with examples.
+  system_prompt: You are a helpful, friendly AI assistant.
+
+# ── Terminal ────────────────────────────────────
+terminal:
+  backend: local
+  modal_mode: auto
+  cwd: .
+  timeout: 180
+  persistent_shell: true
+  auto_source_bashrc: true
+
+# ── Web ─────────────────────────────────────────
+web:
+  backend: tavily
+  search_backend: tavily
+  extract_backend: tavily
+  use_gateway: false
+
+# ── Browser ─────────────────────────────────────
+browser:
+  inactivity_timeout: 120
+  command_timeout: 30
+  record_sessions: false
+  allow_private_urls: false
+  engine: auto
+
+# ── Compression ─────────────────────────────────
+compression:
+  enabled: true
+  threshold: 0.8
+  target_ratio: 0.2
+  protect_last_n: 20
+  hygiene_hard_message_limit: 400
+  protect_first_n: 3
+  abort_on_summary_failure: false
+
+# ── Kanban ──────────────────────────────────────
+kanban:
+  dispatch_in_gateway: true
+  dispatch_interval_seconds: 20
+  failure_limit: 2
+  worker_log_rotate_bytes: 2097152
+  worker_log_backup_count: 1
+  orchestrator_profile: default
+  auto_decompose: true
+  auto_decompose_per_tick: 3
+  dispatch_stale_timeout_seconds: 14400
+
+# ── Delegation ──────────────────────────────────
+delegation:
+  model: LongCat-2.0
+  provider: custom:longcat
+  base_url: https://api.longcat.chat/openai
+  api_key: env:LONGCAT_API_KEY
+  inherit_mcp_toolsets: true
+  max_iterations: 50
+  child_timeout_seconds: 1800
+  max_concurrent_children: 3
+  max_spawn_depth: 2
+  orchestrator_enabled: true
+
+# ── Display ─────────────────────────────────────
+display:
+  compact: false
+  resume_display: full
+  busy_input_mode: interrupt
+  bell_on_complete: false
+  show_reasoning: true
+  streaming: true
+  timestamps: false
+  persistent_output: true
+  persistent_output_max_lines: 200
+  inline_diffs: true
+  file_mutation_verifier: true
+  language: en
+  tui_status_indicator: kaomoji
+  runtime_footer:
+    enabled: true
+    fields:
+      - model
+      - context_pct
+      - cwd
+  pet:
+    enabled: true
+    slug: cache-capy
+    scale: 0.3
+  tool_progress: all
+  cleanup_progress: false
+
+# ── Memory ──────────────────────────────────────
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 8192
+  user_char_limit: 4096
+  provider: honcho
+  nudge_interval: 10
+  flush_min_turns: 6
+
+# ── TTS ─────────────────────────────────────────
+tts:
+  provider: edge
+  edge:
+    voice: ja-JP-NanamiNeural
+
+# ── STT ─────────────────────────────────────────
+stt:
+  enabled: true
+  provider: local
+  local:
+    model: base
+    language: zh-TW
+
+# ── Timezone ────────────────────────────────────
+timezone: Asia/Hong_Kong
+
+# ── Telegram ────────────────────────────────────
+telegram:
+  reactions: true
+  allowed_chats: ''
+  group_topics:
+    - chat_id: -1003930960074
+      topics:
+        - thread_id: 8
+          name: Sakura Chat
+          skill: sakura-enthusiastic
+
+# ── Discord ─────────────────────────────────────
+discord:
+  require_mention: true
+  auto_thread: false
+  thread_require_mention: false
+  history_backfill: true
+  history_backfill_limit: 50
+  reactions: true
+  allow_any_attachment: true
+  max_attachment_bytes: 52428800
+  voice_fx:
+    enabled: true
+    live:
+      mode: chat
+      chat_model: gemini-3.1-flash-live-preview
+      chat_voice: Aoede
+      chat_function_call_behavior: NON_BLOCKING
+      chat_function_scheduling: INTERRUPT
+  enabled: true
+
+# ── Approvals ───────────────────────────────────
+approvals:
+  mode: manual
+  timeout: 60
+  cron_mode: deny
+  mcp_reload_confirm: true
+  destructive_slash_confirm: true
+
+# ── Security ────────────────────────────────────
+security:
+  allow_private_urls: false
+  redact_secrets: true
+  tirith_enabled: true
+  tirith_fail_open: true
+  allow_lazy_installs: true
+
+# ── Skills ──────────────────────────────────────
+skills:
+  external_dirs: []
+  template_vars: true
+  guard_agent_created: false
+
+# ── Curator ─────────────────────────────────────
+curator:
+  enabled: true
+  interval_hours: 168
+  min_idle_hours: 2
+  stale_after_days: 30
+  archive_after_days: 90
+  backup:
+    enabled: true
+    keep: 5
+
+# ── Session Reset ───────────────────────────────
+session_reset:
+  mode: both
+  idle_minutes: 1440
+  at_hour: 3
+group_sessions_per_user: true
+
+# ── Platform Toolsets ───────────────────────────
+platform_toolsets:
+  cli:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - cronjob
+    - delegation
+    - file
+    - image_gen
+    - memory
+    - messaging
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - tts
+    - vision
+    - web
+  telegram:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - cronjob
+    - delegation
+    - file
+    - image_gen
+    - memory
+    - messaging
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - tts
+    - vision
+    - web
+  discord:
+    - hermes-discord
+
+# ── Plugins ─────────────────────────────────────
+plugins:
+  enabled:
+    - discord-platform
+    - discord-reactions
+    - hermes-error-buddy
+    - kiro-chat
+    - opencode
+    - sakura-commands
+    - sakura-memory
+    - telegram-platform
+  disabled: []
+
+# ── Fallback Model ──────────────────────────────
+fallback_model:
+  provider: opencode-go
+  model: kimi-k2.7-code
+
+# ── Logging ─────────────────────────────────────
+logging:
+  level: INFO
+  max_size_mb: 5
+  backup_count: 3
+
+_config_version: 32
